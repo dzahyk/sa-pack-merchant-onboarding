@@ -1,0 +1,191 @@
+# Simulated engagement by one person, fictional client, no real client. Disusun dengan bantuan AI (Claude).
+openapi: 3.0.3
+info:
+  title: Merchant Onboarding API (key endpoints)
+  version: 1.0.0
+  description: |
+    API kunci untuk portal onboarding merchant PT Arunika Bayar (klien fiktif).
+    Otentikasi: Bearer token. Peran (OWNER, DEVELOPER, REVIEWER, COMPLIANCE, ADMIN) ada di token.
+    Catatan prototipe: pada mock, token berbentuk `ROLE:USER_ID` (contoh `REVIEWER:rev-1`).
+    Unggah dokumen: endpoint ini mendaftarkan metadata berkas; pada produksi berkas diunggah ke object storage.
+    Kesalahan: {"error":{"code":"...","message":"..."}}.
+servers:
+  - url: https://api.example.test/v1
+security:
+  - bearerAuth: []
+paths:
+  /applications:
+    post:
+      summary: Buat pengajuan baru berstatus DRAFT (FR-03)
+      description: Peran OWNER dengan email terverifikasi. Ditolak jika ada penolakan sebelum 30 hari atau FRAUDULENT_DOCUMENT (FR-12).
+      responses:
+        '201': { description: Dibuat, content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /applications/{id}:
+    get:
+      summary: Lihat pengajuan (FR-23)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /applications/{id}/profile:
+    put:
+      summary: Isi/ubah profil usaha, hanya DRAFT atau NEEDS_REVISION (FR-03)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/Profile' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /applications/{id}/documents/{docType}:
+    put:
+      summary: Daftarkan/ganti dokumen (FR-04)
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - { name: docType, in: path, required: true, schema: { $ref: '#/components/schemas/DocType' } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/DocumentMeta' } } }
+      responses:
+        '200': { description: Tersimpan, content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+  /applications/{id}/submit:
+    post:
+      summary: Submit pengajuan (FR-05, FR-06)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200': { description: SUBMITTED, content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { description: Dokumen atau profil kurang; memuat `missing`, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } } }
+  /applications/{id}/claim:
+    post:
+      summary: Reviewer mengambil pengajuan (FR-08)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200': { description: IN_REVIEW, content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { description: ALREADY_CLAIMED atau STATE_CONFLICT, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } } }
+  /applications/{id}/decision:
+    post:
+      summary: Keputusan reviewer atau compliance (FR-09..FR-13)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/Decision' } } }
+      responses:
+        '200': { description: Status baru, content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /merchants/{id}/api-keys:
+    post:
+      summary: Buat kunci API (FR-15, FR-16)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [environment], properties: { environment: { type: string, enum: [SANDBOX, PRODUCTION] } } } } }
+      responses:
+        '201': { description: Kunci dibuat; `secret` tampil sekali, content: { application/json: { schema: { $ref: '#/components/schemas/ApiKey' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /merchants/{id}/webhook:
+    put:
+      summary: Atur endpoint webhook (FR-17)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [url], properties: { url: { type: string, format: uri } } } } }
+      responses:
+        '200': { description: Tersimpan; `signingSecret` tampil sekali, content: { application/json: { schema: { type: object, properties: { url: { type: string }, signingSecret: { type: string } } } } } }
+        '422': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+  responses:
+    Error:
+      description: Kesalahan
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } }
+  schemas:
+    ErrorBody:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string, enum: [VALIDATION_ERROR, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, STATE_CONFLICT, ALREADY_CLAIMED, FILE_TOO_LARGE, UNSUPPORTED_MEDIA_TYPE, RATE_LIMITED] }
+            message: { type: string }
+            missing: { type: array, items: { type: string } }
+    DocType: { type: string, enum: [OWNER_ID, TAX_ID, BANK_PROOF, DEED_OR_STATEMENT, BENEFICIAL_OWNER_DECL] }
+    Profile:
+      type: object
+      required: [businessName, entityType, businessCategory, expectedMonthlyVolume, address, contact]
+      properties:
+        businessName: { type: string }
+        entityType: { type: string, enum: [PT, CV, PERORANGAN] }
+        businessCategory: { type: string, description: 'Contoh RETAIL, FOOD, SERVICES, EDUCATION, HIGH_VALUE_DIGITAL, MONEY_TRANSFER, CRYPTO_RELATED' }
+        expectedMonthlyVolume: { type: integer, minimum: 0 }
+        address: { type: string }
+        contact: { type: string }
+    DocumentMeta:
+      type: object
+      required: [fileName, contentType, sizeBytes]
+      properties:
+        fileName: { type: string }
+        contentType: { type: string, enum: [application/pdf, image/jpeg, image/png] }
+        sizeBytes: { type: integer, minimum: 1, maximum: 5242880 }
+    Decision:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [APPROVE, REQUEST_REVISION, REJECT] }
+        reasonCode: { type: string, description: 'Wajib untuk REJECT; FRAUDULENT_DOCUMENT melarang pengajuan ulang' }
+        note: { type: string }
+        documentReviews:
+          type: array
+          items:
+            type: object
+            required: [docType, result]
+            properties:
+              docType: { $ref: '#/components/schemas/DocType' }
+              result: { type: string, enum: [ACCEPTED, REJECTED] }
+              reason: { type: string, description: 'Wajib jika REJECTED' }
+        riskOverride:
+          type: object
+          required: [tier, reason]
+          properties:
+            tier: { type: string, enum: [LOW, MEDIUM, HIGH] }
+            reason: { type: string }
+    Application:
+      type: object
+      properties:
+        id: { type: string }
+        merchantId: { type: string }
+        status: { type: string, enum: [DRAFT, SUBMITTED, IN_REVIEW, NEEDS_REVISION, PENDING_COMPLIANCE, APPROVED, ACTIVE, REJECTED, EXPIRED] }
+        riskTier: { type: string, enum: [LOW, MEDIUM, HIGH], nullable: true }
+        revisionCount: { type: integer }
+        claimedBy: { type: string, nullable: true }
+        profile: { $ref: '#/components/schemas/Profile' }
+        documents:
+          type: array
+          items:
+            type: object
+            properties:
+              docType: { $ref: '#/components/schemas/DocType' }
+              fileName: { type: string }
+              reviewResult: { type: string, nullable: true }
+              reviewReason: { type: string, nullable: true }
+    ApiKey:
+      type: object
+      properties:
+        id: { type: string }
+        environment: { type: string }
+        keyPrefix: { type: string }
+        secret: { type: string, description: 'Hanya pada respons pembuatan' }

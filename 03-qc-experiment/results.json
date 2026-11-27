@@ -1,0 +1,394 @@
+{
+ "TC-001": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-002": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-003": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-004": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-005": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-006": {
+  "status": "PASS",
+  "note": "status 403 FORBIDDEN"
+ },
+ "TC-007": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-008": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-009": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-010": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-011": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint registrasi/login tidak ada di OpenAPI maupun mock"
+ },
+ "TC-012": {
+  "status": "PASS",
+  "note": "gagal: []"
+ },
+ "TC-013": {
+  "status": "PASS",
+  "note": "status 200"
+ },
+ "TC-014": {
+  "status": "PASS",
+  "note": "{'SUBMITTED': 409, 'IN_REVIEW': 409, 'APPROVED': 409, 'ACTIVE': 409}"
+ },
+ "TC-015": {
+  "status": "PASS",
+  "note": "[422, 422, 422]"
+ },
+ "TC-016": {
+  "status": "PASS",
+  "note": "status 200"
+ },
+ "TC-017": {
+  "status": "PASS",
+  "note": "[200, 200, 200]"
+ },
+ "TC-018": {
+  "status": "PASS",
+  "note": "[415, 415, 415]"
+ },
+ "TC-019": {
+  "status": "PASS",
+  "note": "status 200"
+ },
+ "TC-020": {
+  "status": "PASS",
+  "note": "status 413 FILE_TOO_LARGE"
+ },
+ "TC-021": {
+  "status": "PASS",
+  "note": "[{'docType': 'OWNER_ID', 'fileName': 'b.pdf', 'reviewResult': None, 'reviewReason': None}]"
+ },
+ "TC-022": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Pemindaian malware tidak disimulasikan di mock (NOTES #14)"
+ },
+ "TC-023": {
+  "status": "PASS",
+  "note": "status 409 STATE_CONFLICT"
+ },
+ "TC-024": {
+  "status": "PASS",
+  "note": "SUBMITTED LOW; waktu submit tidak terlihat di respons (tidak ada field)"
+ },
+ "TC-025": {
+  "status": "PASS",
+  "note": "422 missing=['BANK_PROOF', 'DEED_OR_STATEMENT']"
+ },
+ "TC-026": {
+  "status": "PASS",
+  "note": "422 ['BENEFICIAL_OWNER_DECL'] 200"
+ },
+ "TC-027": {
+  "status": "PASS",
+  "note": "PUT alamat kosong=422; submit=422"
+ },
+ "TC-028": {
+  "status": "PASS",
+  "note": "hasil LOW"
+ },
+ "TC-029": {
+  "status": "PASS",
+  "note": "hasil MEDIUM"
+ },
+ "TC-030": {
+  "status": "PASS",
+  "note": "hasil MEDIUM"
+ },
+ "TC-031": {
+  "status": "PASS",
+  "note": "hasil HIGH"
+ },
+ "TC-032": {
+  "status": "PASS",
+  "note": "{'HIGH_VALUE_DIGITAL': 'HIGH', 'MONEY_TRANSFER': 'HIGH', 'CRYPTO_RELATED': 'HIGH', 'FOOD': 'LOW', 'SERVICES': 'LOW', 'EDUCATION': 'LOW'}"
+ },
+ "TC-033": {
+  "status": "PASS",
+  "note": "200 tier=MEDIUM"
+ },
+ "TC-034": {
+  "status": "PASS",
+  "note": "[422, 422, 422] tier=LOW"
+ },
+ "TC-035": {
+  "status": "PASS",
+  "note": "respons 200, status akhir NEEDS_REVISION"
+ },
+ "TC-036": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint antrean/SLA tidak ada di OpenAPI maupun mock"
+ },
+ "TC-037": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint antrean/SLA tidak ada di OpenAPI maupun mock"
+ },
+ "TC-038": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint antrean/SLA tidak ada di OpenAPI maupun mock"
+ },
+ "TC-039": {
+  "status": "PASS",
+  "note": "200 IN_REVIEW rev-1"
+ },
+ "TC-040": {
+  "status": "PASS",
+  "note": "sekuensial=409 ALREADY_CLAIMED; simultan benar 15/15"
+ },
+ "TC-041": {
+  "status": "PASS",
+  "note": "IN_REVIEW -> SUBMITTED None"
+ },
+ "TC-042": {
+  "status": "PASS",
+  "note": "{'OWNER_ID': ('REJECTED', 'buram'), 'TAX_ID': ('ACCEPTED', None), 'BANK_PROOF': ('ACCEPTED', None), 'DEED_OR_STATEMENT': ('ACCEPTED', None)}"
+ },
+ "TC-043": {
+  "status": "PASS",
+  "note": "status 422 VALIDATION_ERROR"
+ },
+ "TC-044": {
+  "status": "PASS",
+  "note": ""
+ },
+ "TC-045": {
+  "status": "FAIL",
+  "note": "tanpa alasan umum=200; dengan alasan=200"
+ },
+ "TC-046": {
+  "status": "PASS",
+  "note": "tiga revisi=[200, 200, 200]; keempat=409 STATE_CONFLICT"
+ },
+ "TC-047": {
+  "status": "PASS",
+  "note": "200"
+ },
+ "TC-048": {
+  "status": "PASS",
+  "note": "ada ditolak=422; belum direview=422"
+ },
+ "TC-049": {
+  "status": "PASS",
+  "note": "LOW=APPROVED MEDIUM=APPROVED"
+ },
+ "TC-050": {
+  "status": "PASS",
+  "note": "200 PENDING_COMPLIANCE"
+ },
+ "TC-051": {
+  "status": "PASS",
+  "note": "200 REJECTED"
+ },
+ "TC-052": {
+  "status": "PASS",
+  "note": "422"
+ },
+ "TC-053": {
+  "status": "PASS",
+  "note": "hari 29=409; hari 30=201"
+ },
+ "TC-054": {
+  "status": "PASS",
+  "note": "hari 31=409; hari 400=409"
+ },
+ "TC-055": {
+  "status": "FAIL",
+  "note": "[409, 403, 403]"
+ },
+ "TC-056": {
+  "status": "PASS",
+  "note": "user sama=403; user lain=200"
+ },
+ "TC-057": {
+  "status": "PASS",
+  "note": "200 APPROVED"
+ },
+ "TC-058": {
+  "status": "PASS",
+  "note": "tanpa alasan=422; dengan alasan=200 REJECTED"
+ },
+ "TC-059": {
+  "status": "PASS",
+  "note": "200; verifikasi dipicu lewat endpoint bantu, bukan otomatis"
+ },
+ "TC-060": {
+  "status": "PASS",
+  "note": "status SUBMITTED"
+ },
+ "TC-061": {
+  "status": "AMBIGUOUS",
+  "note": "mock menyerahkan ke manual setelah 3 panggilan (tafsiran '3 total'); test case menafsirkan '3 percobaan ulang' = 4 panggilan; status per panggilan: ['APPROVED', 'APPROVED', 'SUBMITTED', 'SUBMITTED']; lihat D-04"
+ },
+ "TC-062": {
+  "status": "PASS",
+  "note": "201"
+ },
+ "TC-063": {
+  "status": "PASS",
+  "note": "201; langkah 2 (baca detail kunci) tidak ada endpoint"
+ },
+ "TC-064": {
+  "status": "PASS",
+  "note": "in_review=409 approved=409 rejected=409"
+ },
+ "TC-065": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Autentikasi dengan kunci API (dan suspend oleh Admin) tidak diimplementasikan di mock"
+ },
+ "TC-066": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Autentikasi dengan kunci API (dan suspend oleh Admin) tidak diimplementasikan di mock"
+ },
+ "TC-067": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Autentikasi dengan kunci API (dan suspend oleh Admin) tidak diimplementasikan di mock"
+ },
+ "TC-068": {
+  "status": "PASS",
+  "note": "https=200 http=422"
+ },
+ "TC-069": {
+  "status": "PASS",
+  "note": "salah: []"
+ },
+ "TC-070": {
+  "status": "PASS",
+  "note": "200; langkah 2-3 (baca ulang, event uji) tidak ada endpoint"
+ },
+ "TC-071": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Pengiriman webhook, email, dan pengingat tidak disimulasikan di mock"
+ },
+ "TC-072": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Pengiriman webhook, email, dan pengingat tidak disimulasikan di mock"
+ },
+ "TC-073": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Pengiriman webhook, email, dan pengingat tidak disimulasikan di mock"
+ },
+ "TC-074": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Pengiriman webhook, email, dan pengingat tidak disimulasikan di mock"
+ },
+ "TC-075": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Pengiriman webhook, email, dan pengingat tidak disimulasikan di mock"
+ },
+ "TC-076": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Pengiriman webhook, email, dan pengingat tidak disimulasikan di mock"
+ },
+ "TC-077": {
+  "status": "PASS",
+  "note": "hari 13=NEEDS_REVISION; hari 15=EXPIRED"
+ },
+ "TC-078": {
+  "status": "PASS",
+  "note": "lama=EXPIRED; baru=201 DRAFT; membuka kembali = pengajuan BARU, data lama tidak dibawa"
+ },
+ "TC-079": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint suspend/aktifkan oleh Admin tidak ada di OpenAPI maupun mock"
+ },
+ "TC-080": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint suspend/aktifkan oleh Admin tidak ada di OpenAPI maupun mock"
+ },
+ "TC-081": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint suspend/aktifkan oleh Admin tidak ada di OpenAPI maupun mock"
+ },
+ "TC-082": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint suspend/aktifkan oleh Admin tidak ada di OpenAPI maupun mock"
+ },
+ "TC-083": {
+  "status": "PASS",
+  "note": "10 entri; alasan penolakan tercatat=True; pelaku+waktu di semua entri=True; field contoh=['actor', 'applicationId', 'at', 'event', 'from', 'seq', 'to']"
+ },
+ "TC-084": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint audit untuk peran/laporan SLA tidak ada di OpenAPI maupun mock"
+ },
+ "TC-085": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint audit untuk peran/laporan SLA tidak ada di OpenAPI maupun mock"
+ },
+ "TC-086": {
+  "status": "PASS",
+  "note": "owner=200 developer=200"
+ },
+ "TC-087": {
+  "status": "PASS",
+  "note": "baca=403 ubah=403"
+ },
+ "TC-088": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint audit untuk peran/laporan SLA tidak ada di OpenAPI maupun mock"
+ },
+ "TC-089": {
+  "status": "NOT_EXECUTABLE",
+  "note": "Endpoint audit untuk peran/laporan SLA tidak ada di OpenAPI maupun mock"
+ },
+ "TC-090": {
+  "status": "NOT_EXECUTABLE",
+  "note": "NFR memerlukan lingkungan/beban/akses penyimpanan yang tidak ada pada mock"
+ },
+ "TC-091": {
+  "status": "NOT_EXECUTABLE",
+  "note": "NFR memerlukan lingkungan/beban/akses penyimpanan yang tidak ada pada mock"
+ },
+ "TC-092": {
+  "status": "NOT_EXECUTABLE",
+  "note": "NFR memerlukan lingkungan/beban/akses penyimpanan yang tidak ada pada mock"
+ },
+ "TC-093": {
+  "status": "NOT_EXECUTABLE",
+  "note": "NFR memerlukan lingkungan/beban/akses penyimpanan yang tidak ada pada mock"
+ },
+ "TC-094": {
+  "status": "NOT_EXECUTABLE",
+  "note": "NFR memerlukan lingkungan/beban/akses penyimpanan yang tidak ada pada mock"
+ },
+ "TC-095": {
+  "status": "NOT_EXECUTABLE",
+  "note": "NFR memerlukan lingkungan/beban/akses penyimpanan yang tidak ada pada mock"
+ },
+ "TC-096": {
+  "status": "NOT_EXECUTABLE",
+  "note": "NFR memerlukan lingkungan/beban/akses penyimpanan yang tidak ada pada mock"
+ },
+ "TC-097": {
+  "status": "PASS",
+  "note": "menyimpang: []"
+ },
+ "TC-098": {
+  "status": "FAIL",
+  "note": "contoh=[1795763328.300471, 1795763328.300673]; hanya audit yang dicek (field waktu lain tidak terlihat di API)"
+ }
+}
