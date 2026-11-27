@@ -1,5 +1,7 @@
 # SA Pack: Merchant Onboarding Portal
 
+![SA Pack cover: the headline “A spec you can test.” beside five frosted-glass sheets standing for the documents from brief to API contract, joined by navy threads, with one thread broken and glowing orange to mark a gap found by testing](assets/cover.webp)
+
 > **Simulated engagement by one person, fictional client, no real client.**
 > Seluruh paket disusun dengan bantuan AI (Claude). Klien (PT Arunika Bayar), wawancara, dan angka bisnis adalah rekaan. Tidak ada klien, tim, atau sistem produksi nyata di balik dokumen ini.
 
@@ -42,6 +44,7 @@ Pelajaran terbesar: celah paling berarti ada di **dokumen**, bukan di kode. Cont
 
 ```
 .
+├── assets/cover.webp           Cover proyek (artwork disediakan penulis, judul ditambahkan)
 ├── 01-sa-pack/                 Paket System Analyst
 │   ├── client-brief.md         Brief klien fiktif, tujuan G-01..G-05, lingkup
 │   ├── interviews.md           Pertanyaan dan catatan wawancara fiktif, konflik K-1, K-2, O-1
